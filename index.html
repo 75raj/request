@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
@@ -12,16 +11,6 @@
             background: linear-gradient(0deg, #e87d7d 0%, #11a4ff 100%);
             overflow: hidden;
             transition: background 1s ease;
-
-            /* Allow text selection inside letter */
-            #letter,
-            #letter * {
-                -webkit-user-select: text !important;
-                -moz-user-select: text !important;
-                -ms-user-select: text !important;
-                user-select: text !important;
-            }
-
             touch-action: pan-y;
         }
 
@@ -98,7 +87,7 @@
         }
 
         #letter::-webkit-scrollbar {
-            width: 6px;
+            width: 16px;
             height: 6px;
         }
 
@@ -290,7 +279,24 @@
                         e.preventDefault();
                         letter.scrollBy({ top: -scrollStep, behavior: 'smooth' });
                         break;
+                    case '+': // Simulate volume up button (scroll up)
+                        e.preventDefault();
+                        letter.scrollBy({ top: -scrollStep, behavior: 'smooth' });
+                        break;
+                    case '-': // Simulate volume down button (scroll down)
+                        e.preventDefault();
+                        letter.scrollBy({ top: scrollStep, behavior: 'smooth' });
+                        break;
                 }
+            });
+
+            // Note: Direct volume button detection is not supported in standard web browsers.
+            // The code below is a placeholder for volumechange events, but it may not work in most environments.
+            window.addEventListener('volumechange', function (e) {
+                if (!letter.classList.contains('animate')) return;
+                // This event is not reliably triggered by hardware volume buttons in browsers.
+                // Custom implementation or device-specific APIs would be needed.
+                console.log('Volume change detected (not guaranteed to work)');
             });
         });
 
@@ -318,7 +324,6 @@
         }
     </script>
 </head>
-
 <body>
     <div class="text">
         <h1>Hey! Listen, this is you ....</h1>
@@ -348,46 +353,14 @@
         <div id="letter">
             <div class="letter-content">
                 <h1>For My <span>friend</span></h1>
-                <p>
-                    I didn’t even talk to boys or any strangers.<br>
-                    So who were you talking to…?<br>
-                    You were a girl, man, how could we even talk to you?<br>
-                    But no worries… the last time, I promised myself that you’d be the last one.<br>
-                    For these 4 years – yes, you’re the last one.<br>
-                    And I never lie, please believe me.<br>
-                    It’s not like anyone approached me.<br>
-                    But still, I ask – yes or no?<br>
-                    At least say no, man… I used to think that whether someone comes or goes, it wouldn’t matter to
-                    me,<br>
-                    but I never even spoke to you, yet I don’t know why I always think of you.<br>
-                    Man, my loyalty is such that if you say yes, trust me, no one could ever be better than you.<br>
-                    I’d never leave you.<br>
-                    Even after a yes or no, I’ll wait these 4 years.<br>
-                    If you think saying yes will affect your studies, then just say no.<br>
-                    These four years, after you – my friend, girlfriend, boyfriend, wife – everything has been in my
-                    dreams.<br>
-                    But still, I never lie, and if your answer is yes, I’ll wait for you.<br>
-                    I know you’re amazing.<br>
-                    Whoever you say yes to, they’ll definitely say yes back.<br>
-                    I had planned to write the whole thing in detail, but I don’t have time right now,<br>
-                    and I can’t even remember what I wanted to write.<br>
-                    In the end – please don’t complain.<br>
-                    Thank you.<br>
-                    Waiting… 2029
-                </p>
-                <p>
-                    I had been waiting for 2 months, hoping that you might come to the library.<br>
-                    On the day of your last day, i.e., June 28, 2025, I was going from Patna to Delhi.<br>
-                    I had planned to meet you on Monday to talk, but you left the library.<br>
-                    I was just waiting for you to come.<br>
-                    I hope you get your CSE branch at IIT.
-                </p>
+                
+               uplode in few day 
+               
                 <a href="new.html">Click Here</a>
             </div>
         </div>
 
-        <button onclick="openUp()">Click Here</button>
+        <button>Click Here</button>
     </div>
 </body>
-
 </html>
